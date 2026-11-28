@@ -47,6 +47,20 @@ function Caret() {
   return <span aria-hidden className="ml-0.5 inline-block h-[1.05em] w-[0.5em] translate-y-[0.15em] animate-pulse bg-fg" />;
 }
 
+function ThinkingDots() {
+  return (
+    <span aria-hidden className="inline-flex items-center gap-1 py-1 align-middle">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="size-1.5 rounded-full bg-muted animate-pulse"
+          style={{ animationDelay: `${i * 180}ms` }}
+        />
+      ))}
+    </span>
+  );
+}
+
 function Kbd({ children }: { children: React.ReactNode }) {
   return <kbd className="rounded border border-border px-1.5 py-0.5 text-[10px] text-muted">{children}</kbd>;
 }
@@ -163,7 +177,7 @@ export function ChatPanel() {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Ask Manuel's AI assistant"
+          aria-label="Ask anything about Manuel"
           className="fixed inset-0 z-[65] bg-bg/75 backdrop-blur-2xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -208,11 +222,17 @@ export function ChatPanel() {
                         <p className="mt-2 max-w-[85%] whitespace-pre-wrap break-words font-mono text-base text-muted sm:text-lg">{m.content}</p>
                       </motion.div>
                     ) : (
-                      <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-start">
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex flex-col items-start"
+                      >
                         <span className="font-pixel text-[11px] tracking-wider text-faint">{c.ai}</span>
                         <div className="mt-2 max-w-[92%] whitespace-pre-wrap break-words text-base leading-relaxed text-fg/90 sm:text-lg">
-                          {m.content && <RichText text={m.content} />}
-                          {busy && i === messages.length - 1 && <Caret />}
+                          {m.content ? <RichText text={m.content} /> : busy && i === messages.length - 1 ? <ThinkingDots /> : null}
+                          {busy && i === messages.length - 1 && m.content && <Caret />}
                         </div>
                       </motion.div>
                     ),

@@ -60,7 +60,7 @@ export function CardBack({ qrSvg }: { qrSvg: string }) {
               </li>
             ))}
           </ul>
-          <p className="font-mono text-[1.8cqw] text-[#6b6b6b]">✦ Ask my AI assistant on the site</p>
+          <p className="font-mono text-[1.8cqw] text-[#6b6b6b]">✦ Ask anything on the site</p>
         </div>
       </div>
     </div>

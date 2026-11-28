@@ -3,13 +3,13 @@ import type { Lang } from "./i18n";
 // Interface text in both languages. Portfolio content (projects, bio, experience) lives in
 // lib/content.ts (English) and lib/content.fil.ts (Filipino).
 const en = {
-  nav: { askAi: "Ask AI", commandMenu: "Open command menu", language: "Language", switchTo: "Basahin sa Filipino" },
+  nav: { askAi: "Ask", commandMenu: "Open command menu", language: "Language", switchTo: "Basahin sa Filipino" },
   hero: {
     hi: "Hi, I'm",
     viewProjects: "View projects",
     press: "Press",
     toNavigate: "to navigate, or",
-    askAssistant: "ask my AI assistant",
+    askAssistant: "ask anything",
     scroll: "Scroll",
   },
   sections: {
@@ -116,11 +116,11 @@ const en = {
     hint: "30 seconds · words from my stack and projects",
   },
   command: {
-    placeholder: "Jump somewhere, or ask the AI a question…",
+    placeholder: "Jump somewhere, or ask a question…",
     noResults: "No results.",
-    groups: { ai: "AI", navigate: "Navigate", projects: "Projects", pages: "Pages", actions: "Actions" },
-    askAi: "Ask AI about Manuel",
-    askAiQuestion: (q: string) => `Ask AI: “${q}”`,
+    groups: { ai: "Ask", navigate: "Navigate", projects: "Projects", pages: "Pages", actions: "Actions" },
+    askAi: "Ask anything about Manuel",
+    askAiQuestion: (q: string) => `Ask: “${q}”`,
     card: "Digital business card",
     cardHint: "QR code · save contact",
     resume: "Resume",
@@ -139,7 +139,7 @@ const en = {
   chat: {
     prompt: "what do you want to ask?",
     you: "you",
-    ai: "manuel's ai",
+    ai: "assistant",
     newChat: "new chat",
     followUp: "ask a follow-up…",
     send: "send",
@@ -147,7 +147,7 @@ const en = {
     close: "close",
     stop: "stop",
     answering: "answering",
-    disclaimer: "· AI can make mistakes. Answers come from this site.",
+    disclaimer: "· Answers come from this site.",
     suggestions: [
       "What has Manuel built?",
       "Tell me about TANOM",
@@ -157,7 +157,7 @@ const en = {
     ],
     errors: {
       rateLimited: "You've sent a lot of messages. Please wait a few minutes and try again.",
-      notConfigured: "The AI assistant isn't switched on yet. You can reach Manuel at",
+      notConfigured: "The assistant isn't switched on yet. You can reach Manuel at",
       generic: "Sorry, something went wrong. Please try again.",
       connection: "Connection lost. Please try again.",
     },
@@ -172,13 +172,13 @@ const en = {
 export type Dict = typeof en;
 
 const fil: Dict = {
-  nav: { askAi: "Tanong sa AI", commandMenu: "Buksan ang command menu", language: "Wika", switchTo: "Read in English" },
+  nav: { askAi: "Magtanong", commandMenu: "Buksan ang command menu", language: "Wika", switchTo: "Read in English" },
   hero: {
     hi: "Kumusta, ako si",
     viewProjects: "Tingnan ang mga proyekto",
     press: "Pindutin ang",
     toNavigate: "para mag-navigate, o",
-    askAssistant: "magtanong sa aking AI assistant",
+    askAssistant: "magtanong ng kahit ano",
     scroll: "Mag-scroll",
   },
   sections: {
@@ -285,11 +285,11 @@ const fil: Dict = {
     hint: "30 segundo · mga salita mula sa aking stack at proyekto",
   },
   command: {
-    placeholder: "Pumunta sa isang bahagi, o magtanong sa AI…",
+    placeholder: "Pumunta sa isang bahagi, o magtanong…",
     noResults: "Walang resulta.",
-    groups: { ai: "AI", navigate: "Mag-navigate", projects: "Mga proyekto", pages: "Mga pahina", actions: "Mga aksyon" },
-    askAi: "Magtanong sa AI tungkol kay Manuel",
-    askAiQuestion: (q: string) => `Itanong sa AI: “${q}”`,
+    groups: { ai: "Magtanong", navigate: "Mag-navigate", projects: "Mga proyekto", pages: "Mga pahina", actions: "Mga aksyon" },
+    askAi: "Magtanong tungkol kay Manuel",
+    askAiQuestion: (q: string) => `Itanong: “${q}”`,
     card: "Digital business card",
     cardHint: "QR code · i-save ang contact",
     resume: "Resume",
@@ -308,7 +308,7 @@ const fil: Dict = {
   chat: {
     prompt: "ano ang gusto mong itanong?",
     you: "ikaw",
-    ai: "ai ni manuel",
+    ai: "assistant",
     newChat: "bagong chat",
     followUp: "magtanong pa…",
     send: "ipadala",
@@ -316,7 +316,7 @@ const fil: Dict = {
     close: "isara",
     stop: "ihinto",
     answering: "ang pagsagot",
-    disclaimer: "· Maaaring magkamali ang AI. Galing sa site na ito ang mga sagot.",
+    disclaimer: "· Galing sa site na ito ang mga sagot.",
     suggestions: [
       "Ano-ano na ang nagawa ni Manuel?",
       "Ikuwento ang TANOM",
@@ -326,7 +326,7 @@ const fil: Dict = {
     ],
     errors: {
       rateLimited: "Marami ka nang naipadalang mensahe. Maghintay ng ilang minuto at subukan ulit.",
-      notConfigured: "Hindi pa naka-on ang AI assistant. Maaabot mo si Manuel sa",
+      notConfigured: "Hindi pa naka-on ang assistant. Maaabot mo si Manuel sa",
       generic: "Paumanhin, may nagkaproblema. Subukan ulit.",
       connection: "Naputol ang koneksyon. Subukan ulit.",
     },

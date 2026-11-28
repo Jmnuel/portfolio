@@ -1,17 +1,20 @@
-import { ApiError, FinishReason, GoogleGenAI, ThinkingLevel, type Content } from "@google/genai";
+import { ApiError, FinishReason, GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { fallbackReply } from "@/lib/chatFallback";
 import { CHAT_SYSTEM_PROMPT } from "@/lib/chatPrompt";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-// Free-tier Gemini model (Google AI Studio). Free-tier prompts may be used by Google to
-// improve its products, which is fine here: the assistant only sees public portfolio info.
-const MODEL = "gemini-3.6-flash";
-const MAX_MESSAGES = 12; // most recent turns sent to the model
-const MAX_CHARS = 800; // per visitor message
-const RATE_LIMIT = 15; // messages per visitor per window
+// Free-tier Gemini models tried in order before falling back to Groq (if configured) or local content replies.
+const DEFAULT_GEMINI_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
+const DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile";
+const MAX_MESSAGES = 12;
+const MAX_CHARS = 800;
+const RATE_LIMIT = 15;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
-const GENERATION_TIMEOUT_MS = 25_000;
+const PROVIDER_TIMEOUT_MS = 12_000;
+
+type ChatMessage = { role: "user" | "assistant"; content: string };
 
 // Best-effort, per-instance limiter that keeps one visitor from using up the free daily quota.
 const hits = new Map<string, number[]>();
@@ -24,76 +27,192 @@ function rateLimited(ip: string) {
   return recent.length > RATE_LIMIT;
 }
 
-function parseMessages(body: unknown): Content[] | null {
+function parseMessages(body: unknown): ChatMessage[] | null {
   const raw = (body as { messages?: unknown })?.messages;
   if (!Array.isArray(raw) || raw.length === 0) return null;
-  const contents: Content[] = [];
+  const parsed: ChatMessage[] = [];
   for (const m of raw.slice(-MAX_MESSAGES)) {
     const role = (m as { role?: unknown })?.role;
     const content = (m as { content?: unknown })?.content;
     if ((role !== "user" && role !== "assistant") || typeof content !== "string") return null;
     const text = content.trim().slice(0, role === "user" ? MAX_CHARS : 4000);
     if (!text) return null;
-    contents.push({ role: role === "user" ? "user" : "model", parts: [{ text }] });
+    parsed.push({ role, content: text });
   }
-  // The conversation must start with the visitor and end with their newest question.
-  while (contents.length && contents[0].role !== "user") contents.shift();
-  if (!contents.length || contents[contents.length - 1].role !== "user") return null;
-  return contents;
+  while (parsed.length && parsed[0].role !== "user") parsed.shift();
+  if (!parsed.length || parsed[parsed.length - 1].role !== "user") return null;
+  return parsed;
+}
+
+function geminiModels(): string[] {
+  const candidates = [process.env.GEMINI_MODEL?.trim(), ...DEFAULT_GEMINI_MODELS];
+  return [...new Set(candidates.filter((m): m is string => Boolean(m)))];
+}
+
+async function streamGeminiModel(
+  ai: GoogleGenAI,
+  model: string,
+  messages: ChatMessage[],
+  reqSignal: AbortSignal,
+  onChunk: (text: string) => void,
+): Promise<boolean> {
+  let streamed = false;
+  const timeout = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
+  const stream = await ai.models.generateContentStream({
+    model,
+    contents: messages.map((m) => ({
+      role: m.role === "user" ? "user" : "model",
+      parts: [{ text: m.content }],
+    })),
+    config: {
+      systemInstruction: CHAT_SYSTEM_PROMPT,
+      maxOutputTokens: 2048,
+      ...(model.includes("flash-lite") ? {} : { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } }),
+      abortSignal: AbortSignal.any([reqSignal, timeout]),
+    },
+  });
+
+  let finish: FinishReason | undefined;
+  for await (const chunk of stream) {
+    if (chunk.text) {
+      streamed = true;
+      onChunk(chunk.text);
+    }
+    finish = chunk.candidates?.[0]?.finishReason ?? finish;
+  }
+
+  if (finish === FinishReason.SAFETY || finish === FinishReason.PROHIBITED_CONTENT) {
+    streamed = true;
+    onChunk("\n\nSorry, I can't help with that one. Try asking about Manuel's projects or skills.");
+  } else if (finish === FinishReason.MAX_TOKENS && streamed) {
+    onChunk("…");
+  }
+  return streamed;
+}
+
+async function streamGroq(
+  apiKey: string,
+  messages: ChatMessage[],
+  reqSignal: AbortSignal,
+  onChunk: (text: string) => void,
+): Promise<boolean> {
+  let streamed = false;
+  const timeout = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: process.env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL,
+      stream: true,
+      max_tokens: 512,
+      temperature: 0.4,
+      messages: [{ role: "system", content: CHAT_SYSTEM_PROMPT }, ...messages],
+    }),
+    signal: AbortSignal.any([reqSignal, timeout]),
+  });
+
+  if (!res.ok || !res.body) throw new Error(`groq_${res.status}`);
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data:")) continue;
+      const payload = trimmed.slice(5).trim();
+      if (!payload || payload === "[DONE]") continue;
+      try {
+        const json = JSON.parse(payload) as { choices?: { delta?: { content?: string } }[] };
+        const delta = json.choices?.[0]?.delta?.content;
+        if (delta) {
+          streamed = true;
+          onChunk(delta);
+        }
+      } catch {}
+    }
+  }
+  return streamed;
+}
+
+async function streamFallback(text: string, reqSignal: AbortSignal, write: (chunk: string) => void) {
+  const tokens = text.match(/\S+\s*|\n+/g) ?? [text];
+  for (const token of tokens) {
+    if (reqSignal.aborted) return;
+    write(token);
+    await new Promise((resolve) => setTimeout(resolve, 18));
+  }
 }
 
 const json = (status: number, error: string) => Response.json({ error }, { status });
 
 export async function POST(req: Request) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return json(503, "not_configured");
-
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(ip)) return json(429, "rate_limited");
 
-  let contents: Content[] | null = null;
+  let messages: ChatMessage[] | null = null;
   try {
-    contents = parseMessages(await req.json());
+    messages = parseMessages(await req.json());
   } catch {}
-  if (!contents) return json(400, "bad_request");
+  if (!messages) return json(400, "bad_request");
 
-  const ai = new GoogleGenAI({ apiKey });
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  const lastQuestion = messages[messages.length - 1].content;
   const encoder = new TextEncoder();
-  // Give up before the platform's function timeout so visitors get a message, not an error page.
-  const timeout = AbortSignal.timeout(GENERATION_TIMEOUT_MS);
+
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
-      try {
-        const stream = await ai.models.generateContentStream({
-          model: MODEL,
-          contents,
-          config: {
-            systemInstruction: CHAT_SYSTEM_PROMPT,
-            // Answers are a few sentences; the cap also leaves room for thinking.
-            maxOutputTokens: 2048,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-            abortSignal: AbortSignal.any([req.signal, timeout]),
-          },
-        });
-        let finish: FinishReason | undefined;
-        for await (const chunk of stream) {
-          if (chunk.text) controller.enqueue(encoder.encode(chunk.text));
-          finish = chunk.candidates?.[0]?.finishReason ?? finish;
+      let streamed = false;
+      const write = (text: string) => {
+        streamed = true;
+        controller.enqueue(encoder.encode(text));
+      };
+
+      // Tier 1: Gemini models in priority order.
+      if (geminiKey) {
+        const ai = new GoogleGenAI({ apiKey: geminiKey });
+        for (const model of geminiModels()) {
+          if (req.signal.aborted || streamed) break;
+          try {
+            const ok = await streamGeminiModel(ai, model, messages, req.signal, write);
+            if (ok) break;
+          } catch (error) {
+            if (req.signal.aborted) return controller.close();
+            console.warn(
+              "chat gemini fallback",
+              model,
+              error instanceof ApiError ? `${error.status} ${error.message}` : (error as Error).message,
+            );
+            if (streamed) break;
+          }
         }
-        if (finish === FinishReason.SAFETY || finish === FinishReason.PROHIBITED_CONTENT) {
-          controller.enqueue(encoder.encode("\n\nSorry, I can't help with that one. Try asking about Manuel's projects or skills."));
-        } else if (finish === FinishReason.MAX_TOKENS) {
-          controller.enqueue(encoder.encode("…"));
-        }
-      } catch (error) {
-        if (req.signal.aborted) return controller.close();
-        let note = "Sorry, something went wrong. Please try again in a moment.";
-        if (timeout.aborted) note = "Sorry, the assistant is taking too long right now. Please try again in a moment.";
-        if (error instanceof ApiError && error.status === 429) note = "The assistant has reached its free limit for now. Please try again later.";
-        else if (error instanceof ApiError && (error.status === 400 || error.status === 403)) note = "The assistant isn't set up correctly yet.";
-        console.error("chat error", error instanceof ApiError ? `${error.status} ${error.message}` : error);
-        controller.enqueue(encoder.encode(note));
       }
+
+      // Tier 2: Optional Groq free tier when Gemini didn't respond.
+      if (!streamed && !req.signal.aborted && groqKey) {
+        try {
+          await streamGroq(groqKey, messages, req.signal, write);
+        } catch (error) {
+          if (req.signal.aborted) return controller.close();
+          console.warn("chat groq fallback", (error as Error).message);
+        }
+      }
+
+      // Tier 3: Deterministic portfolio-content fallback streamed smoothly so the assistant always answers.
+      if (!streamed && !req.signal.aborted) {
+        await streamFallback(fallbackReply(lastQuestion), req.signal, write);
+      }
+
       controller.close();
     },
   });
