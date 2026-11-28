@@ -208,6 +208,12 @@ export const experience = [
   },
   {
     period: "2025 — 2026",
+    title: "Resource Speaker & Workshop Facilitator · Figma",
+    org: "SSU Information Technology Society",
+    body: "Spoke and led hands-on UI/UX and Figma workshops for SSU IT students two years running — Shape IT with Figma (Oct 2025) and Design With Figma (Sep 2026), covering interface fundamentals, interactive prototyping and digital layouts.",
+  },
+  {
+    period: "2025 — 2026",
     title: "Hackathon & Community Developer · Team Los Codigos",
     org: "rSCENE Hackathon · Catbalogan City",
     body: "Built SAMAR-AGOS (2026) and prototyped SiningSumpay (2025) at rSCENE, then took SiningSumpay from Figma to a full Android release.",

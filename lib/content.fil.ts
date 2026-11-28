@@ -122,6 +122,12 @@ export const fil = {
     },
     {
       period: "2025 — 2026",
+      title: "Resource Speaker at Workshop Facilitator · Figma",
+      org: "SSU Information Technology Society",
+      body: "Naging resource speaker at facilitator sa dalawang magkasunod na taon ng Figma at UI/UX workshop para sa mga estudyante ng IT sa SSU — Shape IT with Figma (Okt 2025) at Design With Figma (Set 2026), na sumasaklaw sa interface fundamentals, interactive prototyping at digital layouts.",
+    },
+    {
+      period: "2025 — 2026",
       title: "Hackathon & Community Developer · Team Los Codigos",
       org: "rSCENE Hackathon · Catbalogan City",
       body: "Ginawa ang SAMAR-AGOS (2026) at ang prototype ng SiningSumpay (2025) sa rSCENE, at dinala ang SiningSumpay mula Figma hanggang buong Android release.",
