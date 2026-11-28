@@ -245,7 +245,7 @@ export function ChatPanel() {
                   disabled={busy}
                   placeholder={empty ? suggestion : c.followUp}
                   aria-label="Your question"
-                  className="w-full resize-none overflow-hidden bg-transparent font-mono text-lg text-fg caret-fg outline-none placeholder:text-faint disabled:opacity-50 sm:text-2xl"
+                  className="w-full resize-none overflow-hidden bg-transparent font-mono text-lg text-fg caret-fg outline-none focus-visible:outline-none placeholder:text-faint disabled:opacity-50 sm:text-2xl"
                 />
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] text-muted">
                   {busy ? (

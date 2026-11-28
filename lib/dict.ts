@@ -150,10 +150,10 @@ const en = {
     disclaimer: "· AI can make mistakes. Answers come from this site.",
     suggestions: [
       "What has Manuel built?",
+      "Tell me about TANOM",
       "Tell me about KA-ANDAM",
       "What's in Manuel's tech stack?",
       "Is Manuel open to internships?",
-      "What did Manuel build at rSCENE?",
     ],
     errors: {
       rateLimited: "You've sent a lot of messages. Please wait a few minutes and try again.",
@@ -319,10 +319,10 @@ const fil: Dict = {
     disclaimer: "· Maaaring magkamali ang AI. Galing sa site na ito ang mga sagot.",
     suggestions: [
       "Ano-ano na ang nagawa ni Manuel?",
+      "Ikuwento ang TANOM",
       "Ikuwento ang KA-ANDAM",
       "Ano ang tech stack ni Manuel?",
       "Bukas ba si Manuel sa internship?",
-      "Ano ang ginawa ni Manuel sa rSCENE?",
     ],
     errors: {
       rateLimited: "Marami ka nang naipadalang mensahe. Maghintay ng ilang minuto at subukan ulit.",

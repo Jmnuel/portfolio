@@ -291,6 +291,7 @@ export const stack: { name: string; icon?: string }[][] = [
     { name: "JavaScript", icon: "siJavascript" },
     { name: "TypeScript", icon: "siTypescript" },
     { name: "React Native", icon: "siReact" },
+    { name: "Expo", icon: "siExpo" },
     { name: "Next.js", icon: "siNextdotjs" },
     { name: "Node.js", icon: "siNodedotjs" },
     { name: "Three.js", icon: "siThreedotjs" },
@@ -300,9 +301,11 @@ export const stack: { name: string; icon?: string }[][] = [
   [
     { name: "Supabase", icon: "siSupabase" },
     { name: "PostgreSQL", icon: "siPostgresql" },
+    { name: "PostGIS" },
     { name: "MySQL", icon: "siMysql" },
     { name: "WatermelonDB" },
     { name: "Firebase", icon: "siFirebase" },
+    { name: "Mapbox", icon: "siMapbox" },
     { name: "Netlify", icon: "siNetlify" },
     { name: "Vercel", icon: "siVercel" },
     { name: "Figma", icon: "siFigma" },
@@ -313,7 +316,7 @@ export const stack: { name: string; icon?: string }[][] = [
 
 export const stats = [
   { value: 5, suffix: "", label: "Products built" },
-  { value: 20, suffix: "", label: "Tools in the stack" },
+  { value: 23, suffix: "", label: "Tools in the stack" },
   { value: 3, suffix: "", label: "Competitions joined" },
   { value: 3, suffix: "", label: "Disciplines: Web · Mobile · UX" },
 ];
@@ -344,10 +347,11 @@ export const uses: UsesGroup[] = [
     group: "Languages & frameworks",
     items: [
       { name: "Next.js", note: "Web apps and landing pages, including this portfolio.", icon: "siNextdotjs" },
-      { name: "React Native", note: "Android apps like SyneED and SiningSumpay.", icon: "siReact" },
+      { name: "React Native", note: "Android apps like KA-ANDAM, TANOM, SyneED and SiningSumpay.", icon: "siReact" },
+      { name: "Expo", note: "Builds, navigation and over-the-air updates for React Native.", icon: "siExpo" },
       { name: "TypeScript & JavaScript", note: "The language behind most of my projects.", icon: "siTypescript" },
       { name: "Node.js", note: "APIs and server-side work.", icon: "siNodedotjs" },
-      { name: "Python & C", note: "Scripting, data work and coursework.", icon: "siPython" },
+      { name: "Python & C", note: "Geospatial data pipelines, scripting and coursework.", icon: "siPython" },
       { name: "Tailwind CSS & shadcn/ui", note: "Styling and accessible UI building blocks.", icon: "siTailwindcss" },
       { name: "Three.js", note: "3D on the web, like the hero on this site.", icon: "siThreedotjs" },
     ],
@@ -357,7 +361,9 @@ export const uses: UsesGroup[] = [
     items: [
       { name: "Supabase", note: "Postgres, auth and storage for most of my apps.", icon: "siSupabase" },
       { name: "Firebase & Firestore", note: "Auth and realtime data for SAMAR-AGOS.", icon: "siFirebase" },
-      { name: "PostgreSQL & MySQL", note: "Relational databases.", icon: "siPostgresql" },
+      { name: "PostgreSQL, PostGIS & MySQL", note: "Relational and geospatial databases, including PostGIS for KA-ANDAM.", icon: "siPostgresql" },
+      { name: "Mapbox", note: "Interactive and offline-ready maps for KA-ANDAM and TANOM.", icon: "siMapbox" },
+      { name: "SQLite", note: "On-device offline storage for TANOM's 2,817-block suitability grid.", icon: "siSqlite" },
       { name: "WatermelonDB", note: "Offline-first local database for React Native." },
     ],
   },
