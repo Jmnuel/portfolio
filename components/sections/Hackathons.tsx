@@ -20,6 +20,7 @@ export function Hackathons({ lang }: { lang: Lang }) {
       <div className="grid gap-6 md:grid-cols-2">
         {hackathons.map((h, i) => {
           const project = projects.find((p) => p.name === h.project);
+          const isWin = /1st|unang|champion/i.test(h.result);
           const rows = [
             [t.hackathons.date, h.date],
             [t.hackathons.theme, h.theme],
@@ -32,13 +33,21 @@ export function Hackathons({ lang }: { lang: Lang }) {
             <Reveal
               key={h.name}
               delay={i * 0.08}
-              className="bg-dots relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 md:p-8"
+              className={`bg-dots relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 md:p-8 ${
+                i === 0 && hackathons.length % 2 === 1 ? "md:col-span-2" : ""
+              }`}
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="grid size-11 place-items-center rounded-xl border border-border-strong">
                   <Trophy className="size-5" />
                 </div>
-                <span className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted">{h.result}</span>
+                <span
+                  className={`rounded-full border px-3 py-1 font-mono text-xs ${
+                    isWin ? "border-fg bg-fg font-medium text-bg" : "border-border text-muted"
+                  }`}
+                >
+                  {h.result}
+                </span>
               </div>
               <h3 className="mt-6 text-2xl font-semibold tracking-tight text-fg">{h.name}</h3>
               <p className="mt-1 text-sm text-muted">{h.full}</p>

@@ -17,7 +17,7 @@ const en = {
     projects: {
       label: "projects",
       title: "Selected work.",
-      description: "Products for classrooms, disaster response, water service and local artists — all built in and for Catbalogan City.",
+      description: "Products for classrooms, agriculture, disaster response, water service and local artists — all built in and for Catbalogan City.",
     },
     experience: { label: "experience", title: "What I've been building." },
     stack: {
@@ -26,9 +26,9 @@ const en = {
       description: "Languages, frameworks, databases and the AI tools that make up my day-to-day.",
     },
     hackathons: {
-      label: "hackathons",
+      label: "competitions",
       title: "Built under pressure.",
-      description: "Two editions of rSCENE, Eastern Visayas' regional smart-communities hackathon, with Team Los Codigos.",
+      description: "1st Place at SSU Student AgriTech Innovation Pitch Fest 2026, plus two editions of rSCENE — Eastern Visayas' regional smart-communities hackathon — with Team Los Codigos.",
     },
     contact: {
       label: "contact",
@@ -164,7 +164,7 @@ const fil: Dict = {
     projects: {
       label: "mga proyekto",
       title: "Mga piling gawa.",
-      description: "Mga produkto para sa silid-aralan, disaster response, serbisyo ng tubig at mga lokal na artist — lahat ginawa sa at para sa Catbalogan City.",
+      description: "Mga produkto para sa silid-aralan, agrikultura, disaster response, serbisyo ng tubig at mga lokal na artist — lahat ginawa sa at para sa Catbalogan City.",
     },
     experience: { label: "karanasan", title: "Ang mga ginagawa ko." },
     stack: {
@@ -173,9 +173,9 @@ const fil: Dict = {
       description: "Mga language, framework, database at AI tools na ginagamit ko araw-araw.",
     },
     hackathons: {
-      label: "hackathons",
+      label: "mga kompetisyon",
       title: "Ginawa sa ilalim ng pressure.",
-      description: "Dalawang edisyon ng rSCENE, ang regional smart-communities hackathon ng Eastern Visayas, kasama ang Team Los Codigos.",
+      description: "Unang Pwesto sa SSU Student AgriTech Innovation Pitch Fest 2026, at dalawang edisyon ng rSCENE — ang regional smart-communities hackathon ng Eastern Visayas — kasama ang Team Los Codigos.",
     },
     contact: {
       label: "kontak",

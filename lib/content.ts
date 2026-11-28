@@ -90,6 +90,35 @@ export const projects: Project[] = [
     category: "EdTech",
   },
   {
+    slug: "tanom",
+    name: "TANOM",
+    tagline: "Plant right, even in a changing climate.",
+    summary:
+      "1st Place at SSU Student AgriTech Innovation Pitch Fest 2026: a climate- and hazard-aware GIS Android app with AR for crop suitability mapping in Catbalogan City.",
+    problem:
+      "Nearly half of Filipino farm operators are 50 or older, while El Niño, La Niña, typhoons, floods and landslides make every planting harder to judge. TANOM combines a Python geospatial pipeline across 2,817 250 m blocks, an offline-first Android app with ARCore crop previews, and a web dashboard for local agriculture offices so farmers in Catbalogan know what to plant, where and when.",
+    features: [
+      "Offline-first crop suitability scoring across 2,817 250 m blocks in Catbalogan",
+      "AR crop preview (ARCore) showing mature height, growth and spacing grids",
+      "6 supported crops: Coconut, Abaca, Cacao, Rice, Cassava and Camote",
+      "Hour-by-hour spraying windows, farm plan reminders and pest symptom guide",
+      "Bilingual English and Waray interface with read-aloud support",
+      "Agriculture office web dashboard for verifying farmer reports and climate alerts",
+    ],
+    stack: ["React Native", "Expo", "Mapbox", "ARCore", "Supabase", "Python", "Three.js"],
+    role: "Full-Stack Developer",
+    team: [
+      "Jhon Manuel Igdalino — Full-Stack Developer",
+      "Nemenrose Enoveso — Research",
+      "Chassey Gabon — Pitch",
+    ],
+    status: "1st Place · AgriTech Pitch Fest",
+    url: "https://tanom-seven.vercel.app/",
+    image: "/projects/tanom.webp",
+    year: "2026",
+    category: "AgriTech · GIS",
+  },
+  {
     slug: "ka-andam",
     name: "KA-ANDAM",
     tagline: "Emergency response team management for DRRM.",
@@ -164,6 +193,12 @@ export const projects: Project[] = [
 
 export const experience = [
   {
+    period: "Nov 2026",
+    title: "1st Place · SSU AgriTech Innovation Pitch Fest",
+    org: "Team Los Codigos · TANOM",
+    body: "Built the full TANOM system — offline-first GIS Android app with ARCore, Python geospatial pipeline, Supabase backend, agriculture office dashboard and 3D web showcase — winning 1st Place and advancing to the regional competition.",
+  },
+  {
     period: "2026 — Now",
     title: "Capstone Project · KA-ANDAM",
     org: "Samar State University · BSIT",
@@ -219,6 +254,17 @@ const rscene = {
 
 export const hackathons: Hackathon[] = [
   {
+    name: "SSU AgriTech Pitch Fest 2026",
+    full: "SSU Student AgriTech Innovation Pitch Fest 2026 · DOST–PCAARRD RAISE Phase 2",
+    date: "November 10, 2026",
+    theme: "AgriTech Innovation for Agriculture, Fisheries & Natural Resources",
+    where: "RIC Building, Samar State University, Catbalogan City",
+    host: "SSU SIGISDAC · SSU Innovation Office",
+    team: "Los Codigos",
+    project: "TANOM",
+    result: "1st Place",
+  },
+  {
     ...rscene,
     name: "rSCENE Hackathon 2026",
     date: "October 6, 2026",
@@ -264,9 +310,9 @@ export const stack: { name: string; icon?: string }[][] = [
 ];
 
 export const stats = [
-  { value: 4, suffix: "", label: "Products built" },
+  { value: 5, suffix: "", label: "Products built" },
   { value: 20, suffix: "", label: "Tools in the stack" },
-  { value: 2, suffix: "", label: "rSCENE hackathons" },
+  { value: 3, suffix: "", label: "Competitions joined" },
   { value: 3, suffix: "", label: "Disciplines: AI · Dev · UX" },
 ];
 

@@ -41,6 +41,22 @@ export const fil = {
       role: "Project Lead at Full-Stack Developer",
       status: "Android · Malapit nang ilabas",
     },
+    tanom: {
+      tagline: "Magtanim nang tama, kahit nagbabago ang klima.",
+      summary:
+        "Unang Pwesto sa SSU Student AgriTech Innovation Pitch Fest 2026: isang climate- at hazard-aware na GIS Android app na may AR para sa crop suitability mapping sa Catbalogan City.",
+      problem:
+        "Halos kalahati ng mga magsasakang Pilipino ay 50 taong gulang pataas, habang ginagawang mas mahirap ng El Niño, La Niña, bagyo, baha at landslide ang bawat pagtatanim. Pinagsasama ng TANOM ang Python geospatial pipeline sa 2,817 na 250 m na bloke, isang offline-first na Android app na may ARCore crop preview, at web dashboard para sa lokal na tanggapan ng agrikultura upang malaman ng mga magsasaka sa Catbalogan kung ano ang itatanim, saan at kailan.",
+      features: [
+        "Offline-first na crop suitability scoring sa 2,817 na 250 m na bloke sa Catbalogan",
+        "AR crop preview (ARCore) na nagpapakita ng taas ng pananim, paglaki at spacing grid",
+        "6 na suportadong pananim: Niyog, Abaka, Kakaw, Palay, Kamoteng-kahoy at Kamote",
+        "Oras-oras na gabay sa pag-spray, paalala sa farm plan at gabay sa mga peste",
+        "Bilingual na interface sa English at Waray na may read-aloud support",
+        "Web dashboard para sa tanggapan ng agrikultura sa pag-beripika ng mga ulat at babala sa klima",
+      ],
+      status: "Unang Pwesto · AgriTech Pitch Fest",
+    },
     "ka-andam": {
       tagline: "Pamamahala ng emergency response team para sa DRRM.",
       summary:
@@ -91,6 +107,12 @@ export const fil = {
   } satisfies Record<string, ProjectText>,
   experience: [
     {
+      period: "Nob 2026",
+      title: "Unang Pwesto · SSU AgriTech Innovation Pitch Fest",
+      org: "Team Los Codigos · TANOM",
+      body: "Binuo ang buong sistema ng TANOM — offline-first na GIS Android app na may ARCore, Python geospatial pipeline, Supabase backend, dashboard para sa tanggapan ng agrikultura at 3D web showcase — na nanalo ng Unang Pwesto at uusad sa regional competition.",
+    },
+    {
       period: "2026 — Kasalukuyan",
       title: "Capstone Project · KA-ANDAM",
       org: "Samar State University · BSIT",
@@ -122,10 +144,11 @@ export const fil = {
     },
   ],
   hackathons: [
+    { date: "Nobyembre 10, 2026", result: "Unang Pwesto" },
     { date: "Oktubre 6, 2026", result: "Kalahok" },
     { date: "Hunyo 16, 2025", result: "Kalahok", stage: "prototype" },
   ],
-  stats: ["Mga produktong nagawa", "Tools sa stack", "rSCENE hackathons", "Disiplina: AI · Dev · UX"],
+  stats: ["Mga produktong nagawa", "Tools sa stack", "Mga kompetisyon", "Disiplina: AI · Dev · UX"],
   nav: { about: "Tungkol", projects: "Proyekto", experience: "Karanasan", stack: "Stack", contact: "Kontak" } as Record<string, string>,
   now: {
     updated: "Oktubre 2026",

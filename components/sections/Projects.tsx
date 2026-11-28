@@ -28,7 +28,7 @@ export function Projects({ lang }: { lang: Lang }) {
             <Reveal
               key={p.slug}
               delay={(i % 2) * 0.08}
-              className={featured ? "md:col-span-6" : i === 3 ? "md:col-span-6 lg:col-span-2" : "md:col-span-3 lg:col-span-2"}
+              className={featured ? "md:col-span-6" : "md:col-span-3"}
             >
               <TiltCard
                 max={featured ? 2.5 : 5}

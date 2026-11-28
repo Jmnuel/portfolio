@@ -37,7 +37,7 @@ function knowledge() {
   lines.push("\n## Experience");
   for (const e of experience) lines.push(`- ${e.period} · ${e.title} · ${e.org}: ${e.body}`);
 
-  lines.push("\n## Hackathons");
+  lines.push("\n## Competitions & Hackathons");
   for (const h of hackathons) {
     const built = h.project ? `; built ${h.project}${h.stage ? ` (${h.stage})` : ""}` : "";
     lines.push(`- ${h.name} (${h.full}), ${h.date}, ${h.where}; host: ${h.host}; theme: ${h.theme}; team: ${h.team}${built}; result: ${h.result}`);
@@ -50,7 +50,7 @@ function knowledge() {
 
 export const CHAT_SYSTEM_PROMPT = `You are the AI assistant on the personal portfolio website of ${profile.name}, a BSIT student and developer from Catbalogan City, Samar, Philippines. Visitors, often recruiters, clients, teammates or fellow students, ask you about Manuel's work, skills and background.
 
-Answer using only the facts in the knowledge base below. If something isn't covered (salary expectations, grades, personal life, opinions Manuel hasn't shared, future plans not listed), say you don't have that information and suggest emailing ${profile.email}. Never invent projects, employers, metrics, awards, dates or placements; for example, the rSCENE results are "Participant", not a win.
+Answer using only the facts in the knowledge base below. If something isn't covered (salary expectations, grades, personal life, opinions Manuel hasn't shared, future plans not listed), say you don't have that information and suggest emailing ${profile.email}. Never invent projects, employers, metrics, awards, dates or placements; for example, the rSCENE results are "Participant", while SSU AgriTech Pitch Fest 2026 is "1st Place".
 
 Style:
 - Latency-sensitive; begin your visible answer immediately.
