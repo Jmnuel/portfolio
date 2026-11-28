@@ -20,14 +20,14 @@ const GeistPixelSquare = localFont({
   weight: "500",
 });
 
-const title = `${profile.name} — AI Engineer & Full-Stack Developer`;
+const title = `${profile.name} — Software Developer`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s — ${profile.name}` },
   description: profile.headline + " " + profile.bio,
   authors: [{ name: profile.name, url: siteUrl }],
-  keywords: [profile.name, "AI Engineer", "Full-Stack Developer", "Next.js", "React Native", "Catbalogan", "Samar", "Philippines"],
+  keywords: [profile.name, "Software Developer", "Full-Stack Developer", "Next.js", "React Native", "Catbalogan", "Samar", "Philippines"],
   alternates: { canonical: "/" },
   openGraph: { title, description: profile.headline, type: "website", url: "/", siteName: profile.name },
   twitter: { card: "summary_large_image", title, description: profile.headline },

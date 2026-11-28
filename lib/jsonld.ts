@@ -10,7 +10,7 @@ export function personJsonLd() {
     url: siteUrl,
     image: `${siteUrl}${profile.photo}`,
     email: `mailto:${profile.email}`,
-    jobTitle: "AI Engineer & Full-Stack Developer",
+    jobTitle: "Software Developer",
     description: profile.bio,
     address: { "@type": "PostalAddress", addressLocality: "Catbalogan City", addressRegion: "Samar", addressCountry: "PH" },
     alumniOf: { "@type": "CollegeOrUniversity", name: education.school },

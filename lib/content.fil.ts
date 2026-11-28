@@ -12,8 +12,8 @@ export const fil = {
   },
   focus: [
     {
-      title: "AI Engineering",
-      body: "Agentic coding workflows gamit ang Claude Code at Codex, mga LLM feature sa loob ng produkto, at pag-automate ng mga paulit-ulit na gawain.",
+      title: "Software Development",
+      body: "Ginagawang maaasahang software ang mga problemang pang-eskwela at pangkomunidad — mula sa classroom platform at civic tools hanggang sa offline-first na disaster response system.",
     },
     {
       title: "Full-Stack Web & Mobile",
@@ -58,16 +58,18 @@ export const fil = {
       status: "Unang Pwesto · AgriTech Pitch Fest",
     },
     "ka-andam": {
-      tagline: "Pamamahala ng emergency response team para sa DRRM.",
+      tagline: "Pagtugon sa sakuna at maagang babala para sa Catbalogan City.",
       summary:
-        "Ang aking BSIT capstone project: isang installable na admin dashboard na tumutulong sa disaster risk reduction office ng Catbalogan City na i-coordinate ang mga rescuer at response team.",
+        "Ang aking BSIT capstone project: isang offline-first na disaster response mobile app para sa mga mamamayan at rescuer (CDRRMO at CSWDO) na may kasamang Next.js command center para sa Catbalogan City.",
       problem:
-        "Kapag may sakuna, kailangan ng mga response office ng iisang live na view kung sino ang available at saan naka-deploy ang mga team. Binibigyan ng KA-ANDAM ang mga rescuer administrator ng mabilis at installable na dashboard na ginawa para sa Disaster Risk Reduction & Management office ng Catbalogan City. Ito ang aking kasalukuyang capstone project sa Samar State University.",
+        "Tuwing may bagyo at baha, kailangan ng mga mamamayan ng malinaw na babala at ligtas na ruta kahit walang signal, habang kailangan ng CDRRMO at CSWDO ng iisang live na view ng mga ulat, evacuation center at naka-deploy na team. Pinagsasama ng KA-ANDAM ang React Native mobile app na may offline na mapa ng Catbalogan at LoRa mesh chat, kasama ang Next.js web command center sa Supabase at PostGIS.",
       features: [
-        "Pamamahala ng mga rescuer at response team",
-        "Ligtas na admin sign-in na may role-based access",
-        "Installable na PWA para mabilis buksan sa kahit anong device",
-        "Madilim at hindi nakakasilaw na interface para sa mahahabang shift",
+        "Interactive na Mapbox map na may real-time GPS, hazard layer, evacuation center at offline na ruta",
+        "Maagang babala, PAGASA signal at 24-oras na forecast alert para sa ulan, hangin at dagat",
+        "Pag-ulat ng panganib na may larawan, paghingi ng tulong, go-bag checklist at emergency hotline",
+        "In-app messaging sa mga responder, ChassBot AI assistant at offline na LoRa mesh chat",
+        "Mode para sa CDRRMO at CSWDO rescuer na may live operations, mission routing at field assessment",
+        "Next.js web command center para sa koordinasyon ng mga team, babala at ulat ng insidente",
       ],
       status: "Capstone · Ginagawa pa",
     },
@@ -116,31 +118,25 @@ export const fil = {
       period: "2026 — Kasalukuyan",
       title: "Capstone Project · KA-ANDAM",
       org: "Samar State University · BSIT",
-      body: "Gumagawa ng dashboard para sa pamamahala ng emergency response team ng disaster risk reduction office ng Catbalogan City.",
-    },
-    {
-      period: "2026",
-      title: "Project Lead at Full-Stack Developer",
-      org: "SyneED",
-      body: "Pinamumunuan ang apat na miyembrong team sa paggawa ng connected-classroom platform gamit ang Next.js at Supabase.",
+      body: "Gumagawa ng offline-first na disaster response mobile app para sa mga mamamayan, CDRRMO at CSWDO — may offline map, LoRa mesh chat at Next.js command center para sa Catbalogan City.",
     },
     {
       period: "2025 — 2026",
-      title: "Hackathon Developer · Team Los Codigos",
+      title: "Hackathon & Community Developer · Team Los Codigos",
       org: "rSCENE Hackathon · Catbalogan City",
-      body: "Sumali sa dalawang edisyon ng regional smart-communities hackathon: ginawa ang prototype ng SiningSumpay, isang marketplace para sa mga lokal na artist, noong 2025, at ang SAMAR-AGOS, smart water monitoring para sa water district ng Catbalogan, noong 2026.",
+      body: "Ginawa ang SAMAR-AGOS (2026) at ang prototype ng SiningSumpay (2025) sa rSCENE, at dinala ang SiningSumpay mula Figma hanggang buong Android release.",
     },
     {
-      period: "2025 — Kasalukuyan",
-      title: "Full-Stack Web & Mobile Developer",
-      org: "Mga independent at pangkomunidad na proyekto",
-      body: "Dinala ang SiningSumpay para sa mga lokal na artist at ang SAMAR-AGOS para sa serbisyo ng tubig mula Figma hanggang production.",
+      period: "2024 — 2025",
+      title: "Project Lead at Full-Stack Developer",
+      org: "SyneED",
+      body: "Pinamunuan ang apat na miyembrong team sa paggawa ng connected-classroom platform gamit ang Next.js, React Native at Supabase.",
     },
     {
-      period: "2025 — Kasalukuyan",
-      title: "AI Engineering",
-      org: "Sariling pag-aaral",
-      body: "Gumagawa gamit ang mga LLM at agentic tools tulad ng Claude Code at Codex para mas mabilis magdisenyo, mag-code at maglabas ng produkto.",
+      period: "2024 — Kasalukuyan",
+      title: "Software Development",
+      org: "BS Information Technology · Samar State University",
+      body: "Nag-aaral ng mga kurso sa IT habang nagdidisenyo at gumagawa ng mga full-stack software solution at system para sa mga proyektong pang-eskwela at pangkomunidad.",
     },
   ],
   hackathons: [
@@ -148,7 +144,7 @@ export const fil = {
     { date: "Oktubre 6, 2026", result: "Kalahok" },
     { date: "Hunyo 16, 2025", result: "Kalahok", stage: "prototype" },
   ],
-  stats: ["Mga produktong nagawa", "Tools sa stack", "Mga kompetisyon", "Disiplina: AI · Dev · UX"],
+  stats: ["Mga produktong nagawa", "Tools sa stack", "Mga kompetisyon", "Disiplina: Web · Mobile · UX"],
   nav: { about: "Tungkol", projects: "Proyekto", experience: "Karanasan", stack: "Stack", contact: "Kontak" } as Record<string, string>,
   now: {
     updated: "Oktubre 2026",

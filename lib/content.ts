@@ -7,7 +7,7 @@ export const profile = {
   name: "Jhon Manuel Igdalino",
   shortName: "Manuel",
   initials: "JM",
-  roles: ["AI Engineer", "Full-Stack Web & Mobile", "UI/UX"],
+  roles: ["Software Developer", "Full-Stack Web & Mobile", "UI/UX"],
   location: "Catbalogan City, Samar, PH",
   status: "Open to internships & freelance",
   headline: "I build AI-powered web and mobile products for real communities.",
@@ -28,8 +28,8 @@ export const education = {
 
 export const focus = [
   {
-    title: "AI Engineering",
-    body: "Agentic coding workflows with Claude Code and Codex, LLM features inside products, and automating the boring parts.",
+    title: "Software Development",
+    body: "Turning academic and community problems into reliable software — from classroom platforms and civic tools to offline-first disaster response systems.",
   },
   {
     title: "Full-Stack Web & Mobile",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     status: "Android · Coming soon",
     url: "https://syneed.vercel.app/",
     image: "/projects/syneed.webp",
-    year: "2026",
+    year: "2024–2025",
     category: "EdTech",
   },
   {
@@ -121,18 +121,20 @@ export const projects: Project[] = [
   {
     slug: "ka-andam",
     name: "KA-ANDAM",
-    tagline: "Emergency response team management for DRRM.",
+    tagline: "Disaster response & early warning for Catbalogan City.",
     summary:
-      "My BSIT capstone project: an installable admin dashboard that helps Catbalogan City's disaster risk reduction office coordinate rescuers and response teams.",
+      "My BSIT capstone project: an offline-first disaster response mobile app for citizens and rescuers (CDRRMO & CSWDO) paired with a Next.js command center for Catbalogan City.",
     problem:
-      "When disasters hit, response offices need one live view of who is available and where teams are deployed. KA-ANDAM gives rescuer administrators a fast, installable dashboard built for the Disaster Risk Reduction & Management office of Catbalogan City. It is my ongoing capstone project at Samar State University.",
+      "During typhoons and floods, citizens need clear early warnings and safe routes even when cell signal drops, while CDRRMO and CSWDO responders need one live view of reports, evacuation centers and deployed teams. KA-ANDAM combines a React Native mobile app with offline Catbalogan maps and LoRa mesh chat alongside a Next.js web command center built on Supabase and PostGIS.",
     features: [
-      "Rescuer and response-team management",
-      "Secure admin sign-in with role-based access",
-      "Installable PWA for quick access on any device",
-      "Dark, low-glare interface for long shifts",
+      "Interactive Mapbox map with real-time GPS, hazard layers, evacuation centers and offline road routing",
+      "Early warnings, PAGASA signals and 24-hour rain, wind and sea forecast push alerts",
+      "Photo-based hazard reporting, help requests, go-bag checklist and emergency hotlines",
+      "In-app responder messaging, ChassBot AI assistant and offline LoRa mesh chat",
+      "CDRRMO & CSWDO rescuer modes with live operations, mission routing and field assessments",
+      "Next.js web command center for coordinating teams, alerts and incident reports",
     ],
-    stack: ["Next.js", "Supabase", "shadcn/ui", "Tailwind CSS", "PWA"],
+    stack: ["React Native", "Expo", "Next.js", "Supabase", "PostGIS", "Mapbox", "Tailwind CSS"],
     role: "Full-Stack Developer",
     status: "Capstone · In progress",
     url: "https://ka-andam.vercel.app/",
@@ -202,31 +204,25 @@ export const experience = [
     period: "2026 — Now",
     title: "Capstone Project · KA-ANDAM",
     org: "Samar State University · BSIT",
-    body: "Building an emergency response team management dashboard for Catbalogan City's disaster risk reduction office.",
-  },
-  {
-    period: "2026",
-    title: "Project Lead & Full-Stack Developer",
-    org: "SyneED",
-    body: "Leading a four-person team building a connected-classroom platform on Next.js and Supabase.",
+    body: "Building an offline-first disaster response mobile app for citizens, CDRRMO and CSWDO — with offline maps, LoRa mesh chat and a Next.js command center for Catbalogan City.",
   },
   {
     period: "2025 — 2026",
-    title: "Hackathon Developer · Team Los Codigos",
+    title: "Hackathon & Community Developer · Team Los Codigos",
     org: "rSCENE Hackathon · Catbalogan City",
-    body: "Competed in two editions of the regional smart-communities hackathon: prototyped SiningSumpay, a marketplace for local artists, in 2025, and built SAMAR-AGOS, smart water monitoring for Catbalogan's water district, in 2026.",
+    body: "Built SAMAR-AGOS (2026) and prototyped SiningSumpay (2025) at rSCENE, then took SiningSumpay from Figma to a full Android release.",
   },
   {
-    period: "2025 — Now",
-    title: "Full-Stack Web & Mobile Developer",
-    org: "Independent & community projects",
-    body: "Took SiningSumpay for local artists and SAMAR-AGOS for water service from Figma to production.",
+    period: "2024 — 2025",
+    title: "Project Lead & Full-Stack Developer",
+    org: "SyneED",
+    body: "Led a four-person team building a connected-classroom platform on Next.js, React Native and Supabase.",
   },
   {
-    period: "2025 — Now",
-    title: "AI Engineering",
-    org: "Self-directed",
-    body: "Building with LLMs and agentic tools like Claude Code and Codex to design, code and ship faster.",
+    period: "2024 — Now",
+    title: "Software Development",
+    org: "BS Information Technology · Samar State University",
+    body: "Studying IT coursework while designing and building full-stack software solutions and systems for academic and community projects.",
   },
 ];
 
@@ -313,7 +309,7 @@ export const stats = [
   { value: 5, suffix: "", label: "Products built" },
   { value: 20, suffix: "", label: "Tools in the stack" },
   { value: 3, suffix: "", label: "Competitions joined" },
-  { value: 3, suffix: "", label: "Disciplines: AI · Dev · UX" },
+  { value: 3, suffix: "", label: "Disciplines: Web · Mobile · UX" },
 ];
 
 // "Now" section: what Manuel is focused on at the moment. Update `updated` whenever this changes.
