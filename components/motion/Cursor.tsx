@@ -54,7 +54,7 @@ export function Cursor() {
   const ringSize = label ? 76 : hover ? 44 : 30;
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] mix-blend-difference" style={{ opacity: visible && !text ? 1 : 0 }}>
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] mix-blend-difference print:hidden" style={{ opacity: visible && !text ? 1 : 0 }}>
       <motion.div className="absolute left-0 top-0 size-1.5 rounded-full bg-white" style={{ x, y, translateX: "-50%", translateY: "-50%" }} />
       <motion.div
         className="absolute left-0 top-0 grid place-items-center rounded-full border border-white"

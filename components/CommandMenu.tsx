@@ -52,6 +52,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
         icon: <ArrowUpRight className="size-4" />,
         run: go(`/projects/${p.slug}`),
       })),
+      { group: c.groups.pages, label: c.resume, hint: c.resumeHint, icon: <ArrowUpRight className="size-4" />, run: go("/resume") },
       { group: c.groups.pages, label: c.notes, icon: <ArrowUpRight className="size-4" />, run: go("/notes") },
       { group: c.groups.pages, label: c.uses, icon: <ArrowUpRight className="size-4" />, run: go("/uses") },
       { group: c.groups.pages, label: c.card, hint: c.cardHint, icon: <ArrowUpRight className="size-4" />, run: go("/card") },

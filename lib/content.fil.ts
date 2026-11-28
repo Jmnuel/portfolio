@@ -153,12 +153,12 @@ export const fil = {
   stats: ["Mga produktong nagawa", "Tools sa stack", "Mga kompetisyon", "Disiplina: Web · Mobile · UX"],
   nav: { about: "Tungkol", projects: "Proyekto", experience: "Karanasan", stack: "Stack", contact: "Kontak" } as Record<string, string>,
   now: {
-    updated: "Oktubre 2026",
+    updated: "Nobyembre 2026",
     items: [
-      "Ginagawa ang KA-ANDAM, ang aking BSIT capstone project sa Samar State University.",
-      "Inihahanda ang SyneED para sa Android kasama ang apat na miyembrong team.",
-      "Nag-aaral ng agentic AI workflows gamit ang Claude Code at Codex.",
-      "Naghahanap ng internship at freelance na oportunidad.",
+      "Ginagawa ang KA-ANDAM, ang aking BSIT capstone project para sa disaster response ng Catbalogan City.",
+      "Inihahanda ang TANOM para sa regional AgriTech competition matapos manalo ng Unang Pwesto sa SSU AgriTech Pitch Fest 2026.",
+      "Pinapalalim ang kasanayan sa full-stack web, mobile at geospatial development sa mga proyektong pangkomunidad.",
+      "Bukas sa internship at freelance na oportunidad.",
     ],
   },
   // Keyed by the English group name / item name in content.ts.

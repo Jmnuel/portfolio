@@ -8,7 +8,7 @@ const link = "underline decoration-border-strong underline-offset-4 transition h
 export function Footer({ lang }: { lang: Lang }) {
   const t = dict[lang].footer;
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-border print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-8 font-mono text-xs text-muted sm:flex-row sm:px-6">
         <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <span>
@@ -23,6 +23,9 @@ export function Footer({ lang }: { lang: Lang }) {
           </Link>
           <Link href={localePath(lang, "/card")} className={link}>
             {t.card}
+          </Link>
+          <Link href={localePath(lang, "/resume")} className={link}>
+            {t.resume}
           </Link>
         </p>
         <p>

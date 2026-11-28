@@ -320,12 +320,12 @@ export const stats = [
 
 // "Now" section: what Manuel is focused on at the moment. Update `updated` whenever this changes.
 export const now = {
-  updated: "October 2026",
+  updated: "November 2026",
   items: [
-    "Building KA-ANDAM, my BSIT capstone project at Samar State University.",
-    "Getting SyneED ready for Android with a four-person team.",
-    "Exploring agentic AI workflows with Claude Code and Codex.",
-    "Looking for internship and freelance opportunities.",
+    "Building KA-ANDAM, my BSIT capstone project for Catbalogan City's disaster response.",
+    "Advancing TANOM to the regional AgriTech competition after winning 1st Place at SSU AgriTech Pitch Fest 2026.",
+    "Deepening full-stack web, mobile and geospatial development across community projects.",
+    "Open to internships and freelance opportunities.",
   ],
 };
 

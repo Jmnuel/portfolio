@@ -58,7 +58,7 @@ export function Nav({ home = true }: { home?: boolean }) {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: introDelay() }}
-        className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
+        className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 print:hidden"
       >
         <nav className="flex w-full max-w-3xl items-center gap-1 rounded-full border border-border bg-bg/70 p-1.5 pl-4 backdrop-blur-xl">
           <Link href={localePath(lang, "/")} className="mr-auto flex items-center gap-2 font-pixel text-sm tracking-wider text-fg">

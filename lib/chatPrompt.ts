@@ -15,6 +15,7 @@ function knowledge() {
   lines.push(`LinkedIn: ${profile.links.linkedin}`);
   if (profile.links.github) lines.push(`GitHub: ${profile.links.github}`);
   lines.push(`Portfolio: ${siteUrl}`);
+  lines.push(`Resume: ${siteUrl}/resume`);
 
   lines.push("\n## Focus areas");
   for (const f of focus) lines.push(`- ${f.title}: ${f.body}`);

@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: { path: string; priority: number; lastModified?: string }[] = [
     { path: "/", priority: 1 },
     ...projects.map((p) => ({ path: `/projects/${p.slug}`, priority: 0.8 })),
+    { path: "/resume", priority: 0.7 },
     { path: "/notes", priority: 0.6 },
     ...notes.map((n) => ({ path: `/notes/${n.slug}`, priority: 0.6, lastModified: n.date })),
     { path: "/uses", priority: 0.4 },
