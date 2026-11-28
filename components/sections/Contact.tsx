@@ -1,7 +1,8 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { profile } from "@/lib/content";
 import { dict } from "@/lib/dict";
-import type { Lang } from "@/lib/i18n";
+import { localePath, type Lang } from "@/lib/i18n";
 import { BrandIcon, LinkedInIcon } from "@/components/ui/BrandIcon";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Reveal } from "@/components/ui/Reveal";
@@ -15,7 +16,10 @@ const links = [
 ].filter((l) => l.href);
 
 export function Contact({ lang }: { lang: Lang }) {
-  const t = dict[lang].sections.contact;
+  const d = dict[lang];
+  const t = d.sections.contact;
+  const pill =
+    "group inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm text-muted transition hover:border-border-strong hover:text-fg";
   return (
     <section id="contact" className="relative isolate scroll-mt-24 overflow-hidden border-t border-border px-4 py-28 sm:px-6 md:py-40">
       <div className="bg-dots absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
@@ -52,7 +56,7 @@ export function Contact({ lang }: { lang: Lang }) {
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm text-muted transition hover:border-border-strong hover:text-fg"
+                className={pill}
               >
                 {l.icon}
                 {l.label}
@@ -60,6 +64,13 @@ export function Contact({ lang }: { lang: Lang }) {
               </a>
             </li>
           ))}
+          <li>
+            <Link href={localePath(lang, "/resume")} className={pill}>
+              <FileText className="size-4" />
+              {d.resume.title}
+              <ArrowUpRight className="size-3.5 opacity-0 transition group-hover:opacity-100" />
+            </Link>
+          </li>
         </ul>
       </Reveal>
     </section>
