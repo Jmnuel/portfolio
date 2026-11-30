@@ -138,8 +138,8 @@ body {
 .discover-layer {
   --mx: -400px;
   --my: -400px;
-  mask-image: radial-gradient(240px circle at var(--mx) var(--my), rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.52) 48%, transparent 74%);
-  -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.52) 48%, transparent 74%);
+  mask-image: radial-gradient(280px circle at var(--mx) var(--my), rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.58) 50%, transparent 76%);
+  -webkit-mask-image: radial-gradient(280px circle at var(--mx) var(--my), rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.58) 50%, transparent 76%);
 }
 
 /* Custom cursor replaces the system one on precise pointers; text fields keep the I-beam. */

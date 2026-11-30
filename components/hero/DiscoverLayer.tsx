@@ -61,7 +61,7 @@ export function DiscoverLayer() {
           text,
           left: Number(Math.max(4, Math.min(72, xBase)).toFixed(1)),
           top: Number(Math.max(10, Math.min(90, yBase)).toFixed(1)),
-          opacity: Number((0.32 + Math.random() * 0.28).toFixed(2)),
+          opacity: Number((0.42 + Math.random() * 0.26).toFixed(2)),
         };
       }),
     );
@@ -87,8 +87,6 @@ export function DiscoverLayer() {
       parent.removeEventListener("pointerleave", onLeave);
     };
   }, []);
-
-  if (!nodes.length) return null;
 
   return (
     <div
