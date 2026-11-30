@@ -14,6 +14,7 @@
   --accent: #ffffff;
   --accent-fg: #0a0a0a;
   --dot: rgb(255 255 255 / 0.07);
+  --plate: linear-gradient(180deg, #e7e7e7 0%, #c9c9c9 100%);
   color-scheme: dark;
 }
 
@@ -29,6 +30,7 @@
   --accent: #0a0a0a;
   --accent-fg: #fafafa;
   --dot: rgb(0 0 0 / 0.07);
+  --plate: linear-gradient(180deg, #f3f3f3 0%, #e6e6e6 100%);
   color-scheme: light;
 }
 
@@ -121,8 +123,23 @@ body {
   background-image: radial-gradient(circle at center, var(--bg) 0.9px, transparent 1.4px);
   background-size: 4px 4px;
   mix-blend-mode: normal;
-  opacity: 0.55;
+  opacity: 0.45;
+  transition: opacity 0.45s ease;
   pointer-events: none;
+}
+.group:hover .halftone::after {
+  opacity: 0.15;
+}
+
+/* Monochrome studio plate behind cutouts and cursor-revealed hero discovery text */
+.portrait-plate {
+  background: var(--plate);
+}
+.discover-layer {
+  --mx: -400px;
+  --my: -400px;
+  mask-image: radial-gradient(240px circle at var(--mx) var(--my), rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.52) 48%, transparent 74%);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.52) 48%, transparent 74%);
 }
 
 /* Custom cursor replaces the system one on precise pointers; text fields keep the I-beam. */
@@ -207,6 +224,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .discover-layer { display: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -243,6 +261,7 @@ body {
   }
 
   .noise::after,
+  .discover-layer,
   [data-intro] {
     display: none !important;
   }
