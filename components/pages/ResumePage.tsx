@@ -36,8 +36,7 @@ export function ResumePage({ lang }: { lang: Lang }) {
         <header className="border-b border-border pb-8 print:pb-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">{r.eyebrow}</p>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-fg">
-              <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span className="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-fg">
               {profile.status}
             </span>
           </div>

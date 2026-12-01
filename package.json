@@ -10,8 +10,6 @@
   },
   "dependencies": {
     "@google/genai": "^2.31.0",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "geist": "^1.8.2",
@@ -23,8 +21,7 @@
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "simple-icons": "^16.35.0",
-    "three": "^0.186.1"
+    "simple-icons": "^16.35.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
@@ -32,7 +29,6 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.186.0",
     "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
