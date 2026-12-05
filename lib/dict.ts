@@ -38,7 +38,7 @@ const en = {
   },
   about: { portrait: "Portrait of" },
   now: { label: "now", title: "What I'm up to", updated: "Updated" },
-  projects: { role: "Role", caseStudy: "Case study", liveSite: "Live site" },
+  projects: { role: "Role", caseStudy: "Case study", liveSite: "Live site", view: "View project", read: "Read case study" },
   hackathons: { date: "DATE", theme: "THEME", team: "TEAM", where: "WHERE", host: "HOST", built: "BUILT", see: "See" },
   github: {
     title: "On GitHub",
@@ -207,7 +207,7 @@ const fil: Dict = {
   },
   about: { portrait: "Larawan ni" },
   now: { label: "ngayon", title: "Ang pinagkakaabalahan ko", updated: "Na-update" },
-  projects: { role: "Tungkulin", caseStudy: "Case study", liveSite: "Live site" },
+  projects: { role: "Tungkulin", caseStudy: "Case study", liveSite: "Live site", view: "Tingnan", read: "Basahin ang case study" },
   hackathons: { date: "PETSA", theme: "TEMA", team: "KOPONAN", where: "SAAN", host: "HOST", built: "GINAWA", see: "Tingnan ang" },
   github: {
     title: "Sa GitHub",

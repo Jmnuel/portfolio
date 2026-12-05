@@ -6,7 +6,7 @@ import { HomePage } from "@/components/pages/HomePage";
 
 export const revalidate = 86400;
 
-const title = `${profile.name} — AI Engineer at Full-Stack Developer`;
+const title = `${profile.name} — Software Developer`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
