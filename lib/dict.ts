@@ -17,7 +17,7 @@ const en = {
     projects: {
       label: "projects",
       title: "Selected work.",
-      description: "Products for classrooms, agriculture, disaster response, water service and local artists — all built in and for Catbalogan City.",
+      description: "Products for classrooms, agriculture, disaster response, water service and local artists — all built in and for Catbalogan City. Open a folder to explore one.",
     },
     experience: { label: "experience", title: "What I've been building." },
     stack: {
@@ -38,7 +38,7 @@ const en = {
   },
   about: { portrait: "Portrait of" },
   now: { label: "now", title: "What I'm up to", updated: "Updated" },
-  projects: { role: "Role", caseStudy: "Case study", liveSite: "Live site", view: "View project", read: "Read case study" },
+  projects: { role: "Role", caseStudy: "Case study", liveSite: "Live site", read: "Read case study" },
   hackathons: { date: "DATE", theme: "THEME", team: "TEAM", where: "WHERE", host: "HOST", built: "BUILT", see: "See" },
   github: {
     title: "On GitHub",
@@ -186,7 +186,7 @@ const fil: Dict = {
     projects: {
       label: "mga proyekto",
       title: "Mga piling gawa.",
-      description: "Mga produkto para sa silid-aralan, agrikultura, disaster response, serbisyo ng tubig at mga lokal na artist — lahat ginawa sa at para sa Catbalogan City.",
+      description: "Mga produkto para sa silid-aralan, agrikultura, disaster response, serbisyo ng tubig at mga lokal na artist — lahat ginawa sa at para sa Catbalogan City. Magbukas ng folder para makita ang isa.",
     },
     experience: { label: "karanasan", title: "Ang mga ginagawa ko." },
     stack: {
@@ -207,7 +207,7 @@ const fil: Dict = {
   },
   about: { portrait: "Larawan ni" },
   now: { label: "ngayon", title: "Ang pinagkakaabalahan ko", updated: "Na-update" },
-  projects: { role: "Tungkulin", caseStudy: "Case study", liveSite: "Live site", view: "Tingnan", read: "Basahin ang case study" },
+  projects: { role: "Tungkulin", caseStudy: "Case study", liveSite: "Live site", read: "Basahin ang case study" },
   hackathons: { date: "PETSA", theme: "TEMA", team: "KOPONAN", where: "SAAN", host: "HOST", built: "GINAWA", see: "Tingnan ang" },
   github: {
     title: "Sa GitHub",

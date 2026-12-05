@@ -142,64 +142,53 @@ body {
   -webkit-mask-image: radial-gradient(280px circle at var(--mx) var(--my), rgb(0 0 0 / 1) 0%, rgb(0 0 0 / 0.58) 50%, transparent 76%);
 }
 
-/* Project rail: --open is 1 for an open card and 0 for a closed one (desktop only), and every
-   transform below is interpolated from it, so opening and closing animate the same path. */
-.rail-card {
-  --open: 1;
-  --rail-ease: cubic-bezier(0.22, 1, 0.36, 1);
+/* Project folders: papers rest inside the folder and fan up out of it when the folder is hovered
+   or focused. --open goes 0 → 1, and every paper transform is interpolated from it. */
+.folder {
+  --open: 0;
+  --folder-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.rail-sheet,
-.rail-shot,
-.rail-title,
-.rail-more {
-  transition: translate 0.7s var(--rail-ease), rotate 0.7s var(--rail-ease), scale 0.7s var(--rail-ease), opacity 0.5s ease;
+@media (hover: hover) {
+  .folder:hover,
+  .folder:focus-within {
+    --open: 1;
+    z-index: 10;
+  }
 }
-.rail-sheet-a {
-  translate: calc(-50% - 13% * var(--open)) calc(40% - 22% * var(--open));
-  rotate: calc(-7deg * var(--open));
+.folder-paper,
+.folder-front,
+.folder-more {
+  transition: translate 0.6s var(--folder-ease), rotate 0.6s var(--folder-ease), transform 0.6s var(--folder-ease), opacity 0.4s ease;
 }
-.rail-sheet-b {
-  translate: calc(-50% + 13% * var(--open)) calc(40% - 18% * var(--open));
-  rotate: calc(6deg * var(--open));
+.folder-paper-a {
+  translate: calc(-22% * var(--open)) calc(4% - 36% * var(--open));
+  rotate: calc(-3deg - 9deg * var(--open));
 }
-/* Closed, the screenshot is enlarged and cropped by the folder, so a narrow card still shows it up close. */
-.rail-shot {
-  translate: -50% calc(16% - 8% * var(--open));
-  scale: calc(1.45 - 0.45 * var(--open));
+.folder-paper-b {
+  translate: calc(2% - 10% * var(--open)) calc(8% - 36% * var(--open));
+  rotate: calc(1deg - 5deg * var(--open));
+}
+.folder-paper-c {
+  translate: calc(8% + 6% * var(--open)) calc(12% - 30% * var(--open));
+  rotate: calc(3deg + 2deg * var(--open));
+}
+.folder-front {
   transform-origin: 50% 100%;
+  transform: perspective(700px) rotateX(calc(-14deg * var(--open)));
 }
-.rail-title {
-  scale: calc(0.6 + 0.4 * var(--open));
+.folder-img {
+  transition: filter 0.5s ease;
 }
-.rail-more {
+.folder:hover .folder-img,
+.folder:focus-within .folder-img {
+  filter: none;
+}
+.folder-more {
   opacity: var(--open);
 }
-.rail-img {
-  transition: filter 0.6s ease, scale 0.7s var(--rail-ease);
-}
-.rail-card:hover .rail-img {
-  filter: none;
-  scale: 1.03;
-}
-.rail-closed-only {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .rail-card {
-    flex: 1 1 0%;
-    transition: flex-grow 0.7s var(--rail-ease);
-  }
-  .rail-card[data-active="true"] {
-    flex-grow: 2.8;
-  }
-  .rail-card[data-active="false"] {
-    --open: 0;
-  }
-  .rail-card[data-active="false"] .rail-open-only {
+@media (hover: none) {
+  .folder-more {
     display: none;
-  }
-  .rail-card[data-active="false"] .rail-closed-only {
-    display: inline-flex;
   }
 }
 
