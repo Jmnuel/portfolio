@@ -284,7 +284,12 @@ body {
 
 @media print {
   @page {
-    margin: 0.55in;
+    margin: 0.45in;
+  }
+
+  /* Scales every rem-based size so the resume fits on one page. */
+  html {
+    font-size: 12px;
   }
 
   :root,

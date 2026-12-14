@@ -23,7 +23,7 @@ function cleanUrl(url: string) {
 
 /** Print-friendly bilingual resume generated directly from portfolio content. */
 export function ResumePage({ lang }: { lang: Lang }) {
-  const { profile, education, experience, projects, hackathons, uses } = getContent(lang);
+  const { profile, education, experience, projects, uses } = getContent(lang);
   const r = dict[lang].resume;
   const heading =
     "font-mono text-xs uppercase tracking-[0.2em] text-muted print:border-b print:border-border print:pb-1.5";
@@ -33,7 +33,7 @@ export function ResumePage({ lang }: { lang: Lang }) {
     <>
       <Nav home={false} />
       <main id="main" className="mx-auto min-h-dvh max-w-4xl px-4 pb-24 pt-32 sm:px-6 print:min-h-0 print:max-w-none print:p-0">
-        <header className="border-b border-border pb-8 print:pb-5">
+        <header className="border-b border-border pb-8 print:pb-3">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">{r.eyebrow}</p>
             <span className="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-fg">
@@ -51,7 +51,7 @@ export function ResumePage({ lang }: { lang: Lang }) {
             <ResumeActions />
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-muted">
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-muted print:mt-2">
             <span>{profile.location}</span>
             <span aria-hidden="true">·</span>
             <a href={`mailto:${profile.email}`} className={linkClass}>
@@ -76,31 +76,32 @@ export function ResumePage({ lang }: { lang: Lang }) {
           </div>
         </header>
 
-        <section className="mt-10 print:mt-5">
+        <section className="mt-10 print:mt-4">
           <h2 className={heading}>{r.sections.summary}</h2>
-          <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-fg/90">{profile.bio}</p>
+          <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-fg/90 print:mt-2 print:max-w-none print:leading-snug">{profile.bio}</p>
         </section>
 
-        <section className="mt-12 print:mt-6">
+        <section className="mt-12 print:mt-4">
           <h2 className={heading}>{r.sections.experience}</h2>
-          <div className="mt-5 divide-y divide-border rounded-2xl border border-border bg-surface print:mt-3 print:divide-y-0 print:space-y-3 print:rounded-none print:border-0 print:bg-transparent">
-            {experience.map((item) => (
+          <div className="mt-5 divide-y divide-border rounded-2xl border border-border bg-surface print:mt-2 print:divide-y-0 print:space-y-2 print:rounded-none print:border-0 print:bg-transparent">
+            {experience.map((item, i) => (
               <article
                 key={item.title + item.org}
-                className="grid grid-cols-1 gap-2 p-5 sm:grid-cols-[160px_1fr] sm:gap-6 print:break-inside-avoid print:gap-3 print:p-0 print:sm:grid-cols-[140px_1fr]"
+                // The last entry repeats Education, so print skips it.
+                className={`${i === experience.length - 1 ? "print:hidden " : ""}grid grid-cols-1 gap-2 p-5 sm:grid-cols-[160px_1fr] sm:gap-6 print:break-inside-avoid print:gap-3 print:p-0 print:sm:grid-cols-[140px_1fr]`}
               >
                 <p className="pt-0.5 font-mono text-xs text-muted">{item.period}</p>
                 <div>
                   <h3 className="text-sm font-semibold text-fg">{item.title}</h3>
                   <p className="mt-0.5 font-mono text-xs text-muted">{item.org}</p>
-                  <p className="mt-1.5 text-pretty text-sm leading-relaxed text-muted">{item.body}</p>
+                  <p className="mt-1.5 text-pretty text-sm leading-relaxed text-muted print:mt-0.5 print:leading-snug">{item.body}</p>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="mt-12 print:mt-6">
+        <section className="mt-12 print:hidden">
           <h2 className={heading}>{r.sections.projects}</h2>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 print:mt-3 print:grid-cols-2 print:gap-3">
             {projects.map((p) => (
@@ -140,49 +141,16 @@ export function ResumePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 print:mt-6 print:grid-cols-2 print:gap-4">
-          <section>
-            <h2 className={heading}>{r.sections.competitions}</h2>
-            <div className="mt-5 space-y-3 print:mt-3 print:space-y-2.5">
-              {hackathons.map((h) => {
-                const isWin = /1st|unang|champion/i.test(h.result);
-                const built = h.project ? `${h.project}${h.stage ? ` (${h.stage})` : ""}` : null;
-                return (
-                  <article key={h.name} className="rounded-2xl border border-border bg-surface p-5 print:break-inside-avoid print:rounded-lg print:p-3.5">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-fg">{h.name}</h3>
-                      <span
-                        className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
-                          isWin ? "border-fg bg-fg font-medium text-bg print:border-fg print:bg-transparent print:text-fg" : "border-border text-muted"
-                        }`}
-                      >
-                        {h.result}
-                      </span>
-                    </div>
-                    <p className="mt-1 font-mono text-xs text-muted">
-                      {h.date} · {h.host}
-                    </p>
-                    <p className="mt-2 font-mono text-xs text-fg">
-                      {r.labels.team}: {h.team}
-                      {built ? ` · ${r.labels.built}: ${built}` : ""}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
+        <section className="mt-12 print:hidden">
+          <h2 className={heading}>{r.sections.education}</h2>
+          <article className="mt-5 rounded-2xl border border-border bg-surface p-5 print:mt-3 print:break-inside-avoid print:rounded-lg print:p-3.5">
+            <h3 className="text-sm font-semibold text-fg">{education.course}</h3>
+            <p className="mt-1 text-sm text-muted">{education.school}</p>
+            <p className="mt-1 font-mono text-xs text-muted">{education.place}</p>
+          </article>
+        </section>
 
-          <section>
-            <h2 className={heading}>{r.sections.education}</h2>
-            <article className="mt-5 rounded-2xl border border-border bg-surface p-5 print:mt-3 print:break-inside-avoid print:rounded-lg print:p-3.5">
-              <h3 className="text-sm font-semibold text-fg">{education.course}</h3>
-              <p className="mt-1 text-sm text-muted">{education.school}</p>
-              <p className="mt-1 font-mono text-xs text-muted">{education.place}</p>
-            </article>
-          </section>
-        </div>
-
-        <section className="mt-12 print:mt-6">
+        <section className="mt-12 print:hidden">
           <h2 className={heading}>{r.sections.skills}</h2>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 print:mt-3 print:grid-cols-2 print:gap-2.5">
             {uses
@@ -195,6 +163,48 @@ export function ResumePage({ lang }: { lang: Lang }) {
               ))}
           </div>
         </section>
+        {/* Print only: a compact one-page version of the sections above. */}
+        <div className="hidden print:block">
+          <section className="mt-4 break-inside-avoid">
+            <h2 className={heading}>{r.sections.projects}</h2>
+            <ul className="mt-2 space-y-1">
+              {projects.map((p) => (
+                <li key={p.slug} className="grid grid-cols-[140px_1fr] gap-3 text-sm leading-snug">
+                  <span className="font-semibold text-fg">
+                    {p.name} <span className="font-mono text-xs font-normal text-muted">{p.year}</span>
+                  </span>
+                  <span className="text-muted">
+                    {p.tagline} <span className="font-mono text-xs">{cleanUrl(p.url)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt-4 break-inside-avoid">
+            <h2 className={heading}>{r.sections.education}</h2>
+            <p className="mt-2 grid grid-cols-[140px_1fr] gap-3 text-sm leading-snug">
+              <span className="font-semibold text-fg">{education.school}</span>
+              <span className="text-muted">
+                {education.course} · {education.place}
+              </span>
+            </p>
+          </section>
+
+          <section className="mt-4 break-inside-avoid">
+            <h2 className={heading}>{r.sections.skills}</h2>
+            <ul className="mt-2 space-y-1">
+              {uses
+                .filter((g) => g.items.length)
+                .map((g) => (
+                  <li key={g.group} className="grid grid-cols-[140px_1fr] gap-3 text-sm leading-snug">
+                    <span className="font-mono text-xs uppercase tracking-wider text-muted">{g.group}</span>
+                    <span className="text-fg">{g.items.map((it) => it.name).join(" · ")}</span>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        </div>
       </main>
       <Footer lang={lang} />
     </>
