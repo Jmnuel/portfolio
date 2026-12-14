@@ -8,7 +8,7 @@ export const fil = {
   profile: {
     status: "Bukas sa internship at freelance",
     headline: "Gumagawa ako ng AI-powered na web at mobile na produkto para sa totoong komunidad.",
-    bio: "Estudyante ng BS Information Technology sa Samar State University. Nagdidisenyo, gumagawa at naglalabas ako ng full-stack apps — mula sa mga platform para sa silid-aralan hanggang sa mga dashboard para sa disaster response — at gumagamit ako ng AI tools para mabilis na maging produkto ang isang ideya.",
+    bio: "Estudyante ng BS Information Technology sa Samar State University. Nagdidisenyo, gumagawa at naglalabas ako ng full-stack apps, mula sa mga platform para sa silid-aralan hanggang sa mga dashboard para sa disaster response, at gumagamit ako ng AI tools para mabilis na maging produkto ang isang ideya.",
   },
   focus: [
     {
@@ -112,28 +112,28 @@ export const fil = {
       period: "Nob 2026",
       title: "Unang Pwesto · SSU AgriTech Innovation Pitch Fest",
       org: "Team Los Codigos · TANOM",
-      body: "Binuo ang buong sistema ng TANOM — offline-first na GIS Android app na may ARCore, Python geospatial pipeline, Supabase backend, dashboard para sa tanggapan ng agrikultura at 3D web showcase — na nanalo ng Unang Pwesto at uusad sa regional competition.",
+      body: "Binuo ang buong sistema ng TANOM: offline-first na GIS Android app na may ARCore, Python geospatial pipeline, Supabase backend, dashboard para sa tanggapan ng agrikultura at 3D web showcase. Nanalo ng Unang Pwesto at uusad sa regional competition.",
     },
     {
-      period: "2026 — Kasalukuyan",
+      period: "2026 – Kasalukuyan",
       title: "Capstone Project · KA-ANDAM",
       org: "Samar State University · BSIT",
-      body: "Gumagawa ng offline-first na disaster response mobile app para sa mga mamamayan, CDRRMO at CSWDO — may offline map, LoRa mesh chat at Next.js command center para sa Catbalogan City.",
+      body: "Gumagawa ng offline-first na disaster response mobile app para sa mga mamamayan, CDRRMO at CSWDO, may offline map, LoRa mesh chat at Next.js command center para sa Catbalogan City.",
     },
     {
-      period: "2025 — 2026",
+      period: "2025 – 2026",
       title: "Resource Speaker at Workshop Facilitator · Figma",
       org: "SSU Information Technology Society",
-      body: "Naging resource speaker at facilitator sa dalawang magkasunod na taon ng Figma at UI/UX workshop para sa mga estudyante ng IT sa SSU — Shape IT with Figma (Okt 2025) at Design With Figma (Set 2026), na sumasaklaw sa interface fundamentals, interactive prototyping at digital layouts.",
+      body: "Naging resource speaker at facilitator sa dalawang magkasunod na taon ng Figma at UI/UX workshop para sa mga estudyante ng IT sa SSU: Shape IT with Figma (Okt 2025) at Design With Figma (Set 2026), na sumasaklaw sa interface fundamentals, interactive prototyping at digital layouts.",
     },
     {
-      period: "2025 — 2026",
+      period: "2025 – 2026",
       title: "Hackathon & Community Developer · Team Los Codigos",
       org: "rSCENE Hackathon · Catbalogan City",
       body: "Ginawa ang SAMAR-AGOS (2026) at ang prototype ng SiningSumpay (2025) sa rSCENE, at dinala ang SiningSumpay mula Figma hanggang buong Android release.",
     },
     {
-      period: "2024 — Kasalukuyan",
+      period: "2024 – Kasalukuyan",
       title: "Software Development",
       org: "BS Information Technology · Samar State University",
       body: "Nag-aaral ng mga kurso sa IT habang nagdidisenyo at gumagawa ng mga full-stack software solution at system para sa mga proyektong pang-eskwela at pangkomunidad.",
