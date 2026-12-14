@@ -83,7 +83,7 @@ export const projects: Project[] = [
       "Chassey Gabon — Backend & Systems Architect",
       "Gerard Bryan Ramos — QA & Product Operations",
     ],
-    status: "Android · Coming soon",
+    status: "Academic project · Android",
     url: "https://syneed.vercel.app/",
     image: "/projects/syneed.webp",
     year: "2024–2025",
@@ -219,12 +219,6 @@ export const experience = [
     body: "Built SAMAR-AGOS (2026) and prototyped SiningSumpay (2025) at rSCENE, then took SiningSumpay from Figma to a full Android release.",
   },
   {
-    period: "2024 — 2025",
-    title: "Project Lead & Full-Stack Developer",
-    org: "SyneED",
-    body: "Led a four-person team building a connected-classroom platform on Next.js, React Native and Supabase.",
-  },
-  {
     period: "2024 — Now",
     title: "Software Development",
     org: "BS Information Technology · Samar State University",
@@ -309,8 +303,13 @@ export const stack: { name: string; icon?: string }[][] = [
     { name: "Netlify", icon: "siNetlify" },
     { name: "Vercel", icon: "siVercel" },
     { name: "Figma", icon: "siFigma" },
+    { name: "Canva" },
     { name: "Claude Code", icon: "siClaude" },
     { name: "Codex" },
+    { name: "Cursor", icon: "siCursor" },
+    { name: "Windsurf", icon: "siWindsurf" },
+    { name: "Antigravity" },
+    { name: "Replit", icon: "siReplit" },
   ],
 ];
 
@@ -340,6 +339,10 @@ export const uses: UsesGroup[] = [
     items: [
       { name: "Claude Code", note: "Agentic coding in the terminal, from planning to shipping.", icon: "siClaude" },
       { name: "Codex", note: "A second AI pair programmer for code generation and review." },
+      { name: "Cursor", note: "AI code editor for day-to-day building and refactors.", icon: "siCursor" },
+      { name: "Windsurf", note: "AI code editor with agentic multi-file edits.", icon: "siWindsurf" },
+      { name: "Antigravity", note: "Agent-first IDE for planning and running larger changes." },
+      { name: "Replit", note: "Quick prototypes and hosted demos in the browser.", icon: "siReplit" },
       { name: "Google Gemini", note: "Powers the AI assistant on this site.", icon: "siGooglegemini" },
     ],
   },
@@ -371,6 +374,7 @@ export const uses: UsesGroup[] = [
     group: "Design & deploy",
     items: [
       { name: "Figma", note: "Wireframes, UI design and prototypes.", icon: "siFigma" },
+      { name: "Canva", note: "Pitch decks, posters and social graphics." },
       { name: "Vercel", note: "Hosting for Next.js apps, including this site.", icon: "siVercel" },
       { name: "Netlify", note: "Static sites and quick deploys.", icon: "siNetlify" },
     ],

@@ -39,7 +39,7 @@ export const fil = {
         "Interactive na 3D virtual classroom sa landing page",
       ],
       role: "Project Lead at Full-Stack Developer",
-      status: "Android · Malapit nang ilabas",
+      status: "Proyektong pang-akademiko · Android",
     },
     tanom: {
       tagline: "Magtanim nang tama, kahit nagbabago ang klima.",
@@ -133,12 +133,6 @@ export const fil = {
       body: "Ginawa ang SAMAR-AGOS (2026) at ang prototype ng SiningSumpay (2025) sa rSCENE, at dinala ang SiningSumpay mula Figma hanggang buong Android release.",
     },
     {
-      period: "2024 — 2025",
-      title: "Project Lead at Full-Stack Developer",
-      org: "SyneED",
-      body: "Pinamunuan ang apat na miyembrong team sa paggawa ng connected-classroom platform gamit ang Next.js, React Native at Supabase.",
-    },
-    {
       period: "2024 — Kasalukuyan",
       title: "Software Development",
       org: "BS Information Technology · Samar State University",
@@ -172,6 +166,10 @@ export const fil = {
     notes: {
       "Claude Code": "Agentic coding sa terminal, mula pagpaplano hanggang paglabas.",
       Codex: "Pangalawang AI pair programmer para sa paggawa at pag-review ng code.",
+      Cursor: "AI code editor para sa araw-araw na paggawa at refactor.",
+      Windsurf: "AI code editor na may agentic na pag-edit ng maraming file.",
+      Antigravity: "Agent-first na IDE para sa pagpaplano at pagpapatakbo ng malalaking pagbabago.",
+      Replit: "Mabilisang prototype at hosted demo sa browser.",
       "Google Gemini": "Nagpapatakbo sa AI assistant ng site na ito.",
       "Next.js": "Mga web app at landing page, kasama ang portfolio na ito.",
       "React Native": "Mga Android app tulad ng KA-ANDAM, TANOM, SyneED at SiningSumpay.",
@@ -188,6 +186,7 @@ export const fil = {
       SQLite: "Lokal na offline storage para sa 2,817-block suitability grid ng TANOM.",
       WatermelonDB: "Offline-first na lokal na database para sa React Native.",
       Figma: "Wireframe, UI design at prototype.",
+      Canva: "Pitch deck, poster at graphics para sa social media.",
       Vercel: "Hosting ng mga Next.js app, kasama ang site na ito.",
       Netlify: "Mga static site at mabilisang deploy.",
     } as Record<string, string>,

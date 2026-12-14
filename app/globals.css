@@ -289,7 +289,7 @@ body {
 
   /* Scales every rem-based size so the resume fits on one page. */
   html {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   :root,

@@ -167,14 +167,16 @@ export function ResumePage({ lang }: { lang: Lang }) {
         <div className="hidden print:block">
           <section className="mt-4 break-inside-avoid">
             <h2 className={heading}>{r.sections.projects}</h2>
-            <ul className="mt-2 space-y-1">
+            <ul className="mt-2 space-y-1.5">
               {projects.map((p) => (
                 <li key={p.slug} className="grid grid-cols-[140px_1fr] gap-3 text-sm leading-snug">
                   <span className="font-semibold text-fg">
                     {p.name} <span className="font-mono text-xs font-normal text-muted">{p.year}</span>
                   </span>
                   <span className="text-muted">
-                    {p.tagline} <span className="font-mono text-xs">{cleanUrl(p.url)}</span>
+                    <span className="text-fg/90">{p.tagline}</span>{" "}
+                    <span className="font-mono text-xs">{p.status} · {cleanUrl(p.url)}</span>
+                    <span className="mt-0.5 block font-mono text-xs">{p.stack.join(" · ")}</span>
                   </span>
                 </li>
               ))}
